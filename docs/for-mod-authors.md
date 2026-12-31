@@ -94,7 +94,7 @@ Cars are sorted by price, cheapest first. There is no call to take a car off the
 > car had the name of the car it was cloned from. The game takes the name from the prefab's localized text, so set
 > that. The AE86 does it in
 > [`CarType.cs`](https://github.com/J1gno/AE86-Trueno/blob/main/src/CarType.cs) (look for `NameIt`). It has to be done
-> again when the player changes the language.
+> again when the player changes the language. The menu itself is already translated into all of the game's languages.
 
 ## Co-op
 

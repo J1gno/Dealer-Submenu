@@ -27,7 +27,8 @@ expensive ones disappear from the list and cannot be bought. With this mod, any 
 
 It is for the normal version of the game (IL2CPP); the alternate Mono branch is not supported. No other mods are needed. In co-op, each player who wants the menu installs it.
 
-The menu's own text is English only.
+The menu follows the game's language: English, German, Spanish, French, Italian, Japanese, Brazilian Portuguese and
+Simplified Chinese. Corrections from native speakers are welcome; all texts are in [`src/Texts.cs`](src/Texts.cs).
 
 ## For car mod authors
 

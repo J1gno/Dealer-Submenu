@@ -24,7 +24,7 @@
 
   <ItemGroup>
     <Reference Include="$(Melon)/MelonLoader.dll;$(Melon)/0Harmony.dll;$(Melon)/Il2CppInterop.Runtime.dll" Private="false" />
-    <Reference Include="$(Game)/Assembly-CSharp.dll;$(Game)/UnityEngine.CoreModule.dll;$(Game)/Unity.Localization.dll" Private="false" />
+    <Reference Include="$(Game)/Assembly-CSharp.dll;$(Game)/UnityEngine.CoreModule.dll;$(Game)/Unity.Localization.dll;$(Game)/Unity.ResourceManager.dll" Private="false" />
     <Reference Include="$(Game)/Il2Cppmscorlib.dll;$(Game)/Il2CppFishNet.Runtime.dll;$(Game)/Il2CppScheduleOne.Core.dll" Private="false" />
   </ItemGroup>
 </Project>

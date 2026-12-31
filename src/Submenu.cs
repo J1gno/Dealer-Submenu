@@ -5,6 +5,7 @@ using Il2CppScheduleOne.Dialogue;
 using Il2CppScheduleOne.DevUtilities;
 using Il2CppScheduleOne.NPCs.CharacterClasses;
 using Il2CppScheduleOne.Vehicles;
+using UnityEngine.Localization.Settings;
 
 namespace DealerSubmenu
 {
@@ -83,10 +84,11 @@ namespace DealerSubmenu
                 if (listed.Contains(choice.ChoiceLabel) && !Vanilla.Contains(choice.ChoiceLabel)) modded.Add(choice);
             if (modded.Count == 0) { _page = -1; return; }
 
+            var texts = Texts.For(LocalizationSettings.SelectedLocale?.Identifier.Code); // read every time: the player can switch
             if (_page < 0)
             {
                 foreach (var car in modded) choices.Remove(car);
-                AddLink(handler, $"Modded vehicles ({modded.Count})", Open, 0);
+                AddLink(handler, string.Format(texts.Modded, modded.Count), Open, 0);
                 return;
             }
 
@@ -95,8 +97,8 @@ namespace DealerSubmenu
             _page %= pages;
             choices.Clear();
             for (int i = _page * perPage; i < Math.Min(modded.Count, (_page + 1) * perPage); i++) choices.Add(modded[i]);
-            if (pages > 1) AddLink(handler, $"More ({_page + 1}/{pages})", Next, choices.Count);
-            AddLink(handler, "Back", Back, choices.Count);
+            if (pages > 1) AddLink(handler, string.Format(texts.More, _page + 1, pages), Next, choices.Count);
+            AddLink(handler, texts.Back, Back, choices.Count);
         }
 
         /// <summary>The game follows the choice's link after this, which shows the list again with the new page.</summary>
