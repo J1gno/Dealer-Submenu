@@ -25,7 +25,7 @@ expensive ones disappear from the list and cannot be bought. With this mod, any 
 ## Install
 
 1. Install [MelonLoader](https://melonwiki.xyz/) for Schedule I.
-2. Put `DealerSubmenu.dll` in the game's `Mods` folder.
+2. Download `DealerSubmenu.dll` from the [latest release](https://github.com/J1gno/Dealer-Submenu/releases/latest) and put it in the game's `Mods` folder.
 
 It is for the normal version of the game (IL2CPP); the alternate Mono branch is not supported. No other mods are needed. In co-op, each player who wants the menu installs it.
 

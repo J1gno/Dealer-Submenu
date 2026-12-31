@@ -18,7 +18,7 @@ The API is for you if you want one line instead of your own Harmony patch.
 
 ## Quick start
 
-1. Reference `DealerSubmenu.dll` in your project. It is for IL2CPP mods only; Mono is not supported.
+1. Download `DealerSubmenu.dll` from the [latest release](https://github.com/J1gno/Dealer-Submenu/releases/latest) and reference it in your project. It is for IL2CPP mods only; Mono is not supported.
    Do not ship it with your mod.
 
    ```xml
