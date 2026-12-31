@@ -5,18 +5,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
-using HarmonyLib;
 using MelonLoader;
 using S1API.Vehicles;
 using UnityEngine;
-#if MONO
-using TMPro; using ScheduleOne.Dialogue; using ScheduleOne.UI; using ScheduleOne.Persistence; using ScheduleOne.DevUtilities; using ScheduleOne.Vehicles; using ScheduleOne.Money; using ScheduleOne.NPCs.CharacterClasses;
-using Buttons = System.Collections.Generic.List<ScheduleOne.UI.DialogueChoiceButton>;
-#else
 using Il2CppTMPro; using Il2CppScheduleOne.Dialogue; using Il2CppScheduleOne.UI; using Il2CppScheduleOne.Persistence; using Il2CppScheduleOne.DevUtilities; using Il2CppScheduleOne.Vehicles; using Il2CppScheduleOne.Money; using Il2CppScheduleOne.NPCs.CharacterClasses;
-using Buttons = Il2CppSystem.Collections.Generic.List<Il2CppScheduleOne.UI.DialogueChoiceButton>;
-#endif
 
 [assembly: MelonInfo(typeof(DealerSubmenuTest.InGame), "Dealer Submenu test", "1.0.0", "J1gno")]
 [assembly: MelonGame("TVGS", "Schedule I")]
@@ -24,13 +16,6 @@ using Buttons = Il2CppSystem.Collections.Generic.List<Il2CppScheduleOne.UI.Dialo
 
 namespace DealerSubmenuTest
 {
-    [HarmonyPatch(typeof(Input), nameof(Input.GetKey), typeof(KeyCode))]
-    internal static class HeldKey
-    {
-        internal static KeyCode Key = KeyCode.None;
-        private static void Postfix(KeyCode key, ref bool __result) { if (key == Key && Key != KeyCode.None) __result = true; }
-    }
-
     public sealed class InGame : MelonMod
     {
         private const int Cars = 50;
@@ -74,23 +59,11 @@ namespace DealerSubmenuTest
             Application.Quit();
         }
 
-        // Private in the Mono version, properties in the IL2CPP one.
-        private static object Get(object o, string name)
-        {
-            const BindingFlags all = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
-            for (var t = o.GetType(); t != null; t = t.BaseType)
-            {
-                var f = t.GetField(name, all); if (f != null) return f.GetValue(o);
-                var p = t.GetProperty(name, all); if (p != null) return p.GetValue(o);
-            }
-            throw new MissingMemberException(o.GetType().Name, name);
-        }
-
         private static DialogueCanvas Canvas => Singleton<DialogueCanvas>.Instance;
-        private static string Text(DialogueChoiceButton b) => ((TMP_Text)Get(b, "_label")).text;
-        private static List<DialogueChoiceButton> Visible() { var all = (Buttons)Get(Canvas, "_dialogueChoices"); var on = new List<DialogueChoiceButton>(); for (int i = 0; i < all.Count; i++) if (all[i].gameObject.activeSelf) on.Add(all[i]); return on; }
+        private static string Text(DialogueChoiceButton b) => b._label.text;
+        private static List<DialogueChoiceButton> Visible() { var all = Canvas._dialogueChoices; var on = new List<DialogueChoiceButton>(); for (int i = 0; i < all.Count; i++) if (all[i].gameObject.activeSelf) on.Add(all[i]); return on; }
         private static List<string> Shown() => _jeremy == null ? new List<string>() : Visible().Select(Label).ToList();
-        // By price: S1API's vehicle name does not reach the game's list in the IL2CPP version, there every test car says "Shitbox".
+        // By price: S1API's vehicle name does not reach the game's list, so every test car says "Shitbox".
         private static string Label(DialogueChoiceButton b)
         {
             string text = Text(b);
@@ -178,13 +151,6 @@ namespace DealerSubmenuTest
             Say($"     opening the list with 50 cars takes {watch.Elapsed.TotalMilliseconds / runs:0.00} ms");
             yield return Wait(1.5f);
 
-#if MONO // the IL2CPP version reads the keys natively, where this test cannot hold one down
-            yield return OpenList();
-            yield return Press(KeyCode.Alpha1, "MODDED"); Check("key 1 opens the submenu", Shown()[0] == Name(0));
-            yield return Press(KeyCode.Alpha5, "NEXT"); Check("key 5 is More", Shown()[0] == Name(4));
-            yield return Press(KeyCode.Alpha6, "BACK"); Check("key 6 is Back", IsMain);
-#endif
-
             yield return OpenList(); yield return Click("Modded"); yield return Click(Name(2));
             Check("a modded car leads to the confirm page", Page == "CONFIRM");
             yield return Click("Actually");
@@ -206,16 +172,5 @@ namespace DealerSubmenuTest
             Say("     " + Shown()[0]);
         }
 
-        // The game reads held keys only while it waits for a choice, so press before the page is up and let go after.
-        private static IEnumerator Press(KeyCode key, string what)
-        {
-            HeldKey.Key = key;
-            Canvas.SkipNextRollout = true;
-            _jeremy.ShowNode(DialogueHandler.ActiveDialogueNode);
-            yield return Wait(0.2f);
-            HeldKey.Key = KeyCode.None;
-            yield return Wait(1.2f);
-            Say($"     pressed {key} for {what}");
-        }
     }
 }

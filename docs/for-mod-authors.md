@@ -18,7 +18,7 @@ The API is for you if you want one line instead of your own Harmony patch.
 
 ## Quick start
 
-1. Reference `DealerSubmenu.dll` in your project. Use the IL2CPP one for an IL2CPP mod and the Mono one for a Mono mod.
+1. Reference `DealerSubmenu.dll` in your project. It is for IL2CPP mods only; Mono is not supported.
    Do not ship it with your mod.
 
    ```xml
@@ -90,7 +90,7 @@ Cars are sorted by price, cheapest first. There is no call to take a car off the
   S1API's `VehicleRegistry.RegisterType` does this for you.
 - **A price and a name on that prefab.** The game reads both from the car, not from this API.
 
-> **The name in the IL2CPP game.** With S1API 3.3.0, the `Name` you register did not reach Jeremy's list in our tests: the
+> **The name.** With S1API 3.3.0, the `Name` you register did not reach Jeremy's list in our tests: the
 > car had the name of the car it was cloned from. The game takes the name from the prefab's localized text, so set
 > that. The AE86 does it in
 > [`CarType.cs`](https://github.com/J1gno/AE86-Trueno/blob/main/src/CarType.cs) (look for `NameIt`). It has to be done
@@ -109,6 +109,6 @@ Look in `MelonLoader/Latest.log`:
 | Log | Meaning |
 |---|---|
 | `Left out 'my_car': the game has no car with this vehicle code.` | The code is misspelled, or your car was not registered. |
-| No line at all | `AddVehicle` was never called, or the player has the wrong version (IL2CPP or Mono) of the DLL. |
+| No line at all | `AddVehicle` was never called, or the player is on the Mono branch, which is not supported. |
 
 Found a bug, or missing something? [Open an issue](https://github.com/J1gno/Dealer-Submenu/issues).

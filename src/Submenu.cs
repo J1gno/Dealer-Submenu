@@ -1,18 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using HarmonyLib;
-#if IL2CPP
 using Il2CppScheduleOne.Dialogue;
 using Il2CppScheduleOne.DevUtilities;
 using Il2CppScheduleOne.NPCs.CharacterClasses;
 using Il2CppScheduleOne.Vehicles;
-#else
-using ScheduleOne.Dialogue;
-using ScheduleOne.DevUtilities;
-using ScheduleOne.NPCs.CharacterClasses;
-using ScheduleOne.Vehicles;
-#endif
 
 namespace DealerSubmenu
 {
@@ -27,17 +19,13 @@ namespace DealerSubmenu
         private const string Open = "DEALERSUBMENU_OPEN", Next = "DEALERSUBMENU_NEXT", Back = "DEALERSUBMENU_BACK";
         private const int Rows = 6; // fits without scrolling, and the game's number keys stop at 6
 
-        // Protected in the Mono version, so not callable directly.
-        private static readonly MethodInfo CreateLink = AccessTools.Method(typeof(DialogueHandler), "CreateRuntimeLink",
-            new[] { typeof(string), typeof(DialogueChoiceData), typeof(string) });
-
         private static readonly HashSet<string> Vanilla = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static readonly HashSet<string> Reported = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private static int _page = -1; // -1 = Jeremy's normal list
 
         /// <summary>
         /// Reads the game's own cars when the scene has just loaded, before mods add theirs. Not a hook on Jeremy.Awake:
-        /// in the IL2CPP version other characters share that compiled method, so the hook would run on them too.
+        /// other characters share that compiled method, so the hook would run on them too.
         /// </summary>
         internal static void RememberVanilla()
         {
@@ -123,7 +111,7 @@ namespace DealerSubmenu
         private static void AddLink(DialogueHandler_VehicleSalesman handler, string text, string label, int at)
         {
             var choice = new DialogueChoiceData(text, label);
-            CreateLink.Invoke(handler, new object[] { ListPage, choice, ListPage });
+            handler.CreateRuntimeLink(ListPage, choice, ListPage);
             handler.CurrentChoices.Insert(at, choice);
         }
     }

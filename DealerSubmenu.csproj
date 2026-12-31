@@ -1,7 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- net6.0 = IL2CPP (the normal Steam version), netstandard2.1 = Mono (the "alternate" Steam branch). -->
   <PropertyGroup>
-    <TargetFrameworks>net6.0;netstandard2.1</TargetFrameworks>
+    <TargetFramework>net6.0</TargetFramework>
     <AssemblyName>DealerSubmenu</AssemblyName>
     <RootNamespace>DealerSubmenu</RootNamespace>
     <Version>1.0.0</Version>
@@ -17,30 +16,15 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <DefaultItemExcludes>$(DefaultItemExcludes);tests/**</DefaultItemExcludes>
     <NoWarn>$(NoWarn);MSB3277</NoWarn>
-    <!-- Other folders: dotnet build -p:Il2CppGameDir="..." -p:MonoGameDir="..." -->
-    <Il2CppGameDir Condition="'$(Il2CppGameDir)' == ''">C:/Program Files (x86)/Steam/steamapps/common/Schedule I</Il2CppGameDir>
-    <MonoGameDir Condition="'$(MonoGameDir)' == ''">C:/Program Files (x86)/Steam/steamapps/common/Schedule I Mono</MonoGameDir>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net6.0'">
-    <DefineConstants>$(DefineConstants);IL2CPP</DefineConstants>
-    <Melon>$(Il2CppGameDir)/MelonLoader/net6</Melon>
-    <Game>$(Il2CppGameDir)/MelonLoader/Il2CppAssemblies</Game>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(TargetFramework)' == 'netstandard2.1'">
-    <DefineConstants>$(DefineConstants);MONO</DefineConstants>
-    <Melon>$(MonoGameDir)/MelonLoader/net35</Melon>
-    <Game>$(MonoGameDir)/Schedule I_Data/Managed</Game>
+    <!-- Another folder: dotnet build -p:GameDir="..." -->
+    <GameDir Condition="'$(GameDir)' == ''">C:/Program Files (x86)/Steam/steamapps/common/Schedule I</GameDir>
+    <Melon>$(GameDir)/MelonLoader/net6</Melon>
+    <Game>$(GameDir)/MelonLoader/Il2CppAssemblies</Game>
   </PropertyGroup>
 
   <ItemGroup>
-    <Reference Include="$(Melon)/MelonLoader.dll;$(Melon)/0Harmony.dll" Private="false" />
+    <Reference Include="$(Melon)/MelonLoader.dll;$(Melon)/0Harmony.dll;$(Melon)/Il2CppInterop.Runtime.dll" Private="false" />
     <Reference Include="$(Game)/Assembly-CSharp.dll;$(Game)/UnityEngine.CoreModule.dll;$(Game)/Unity.Localization.dll" Private="false" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net6.0'">
-    <Reference Include="$(Melon)/Il2CppInterop.Runtime.dll;$(Game)/Il2Cppmscorlib.dll;$(Game)/Il2CppFishNet.Runtime.dll;$(Game)/Il2CppScheduleOne.Core.dll" Private="false" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.1'">
-    <Reference Include="$(Game)/FishNet.Runtime.dll;$(Game)/ScheduleOne.Core.dll" Private="false" />
+    <Reference Include="$(Game)/Il2Cppmscorlib.dll;$(Game)/Il2CppFishNet.Runtime.dll;$(Game)/Il2CppScheduleOne.Core.dll" Private="false" />
   </ItemGroup>
 </Project>

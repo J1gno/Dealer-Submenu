@@ -1,7 +1,7 @@
 # Dealer Submenu
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-![Game: Schedule I](https://img.shields.io/badge/Game-Schedule%20I%20(IL2CPP%20%2B%20Mono)-2fc4b2)
+![Game: Schedule I](https://img.shields.io/badge/Game-Schedule%20I%20(IL2CPP)-2fc4b2)
 ![Loader: MelonLoader](https://img.shields.io/badge/Loader-MelonLoader%200.7+-79e2b6)
 
 Puts modded cars in their own **Modded vehicles** menu at Jeremy's dealership in Schedule I.
@@ -23,10 +23,9 @@ expensive ones disappear from the list and cannot be bought. With this mod, any 
 ## Install
 
 1. Install [MelonLoader](https://melonwiki.xyz/) for Schedule I.
-2. Put `DealerSubmenu.dll` in the game's `Mods` folder. There is one for the normal game (IL2CPP) and one for the
-   alternate branch (Mono).
+2. Put `DealerSubmenu.dll` in the game's `Mods` folder.
 
-No other mods are needed. In co-op, each player who wants the menu installs it.
+It is for the normal version of the game (IL2CPP); the alternate Mono branch is not supported. No other mods are needed. In co-op, each player who wants the menu installs it.
 
 The menu's own text is English only.
 
@@ -45,8 +44,7 @@ See **[Docs for mod authors](docs/for-mod-authors.md)**. If your car is already 
 You need the .NET SDK and the game with MelonLoader, started once.
 
 ```
-dotnet build -c Release -f net6.0 -p:Il2CppGameDir="C:/path/to/Schedule I"
-dotnet build -c Release -f netstandard2.1 -p:MonoGameDir="C:/path/to/Schedule I Mono"
+dotnet build -c Release -p:GameDir="C:/path/to/Schedule I"
 ```
 
 `tests/InGame` is a test mod that plays through the list by itself in a copy of the game. The top of `InGame.cs` says how to run it.
