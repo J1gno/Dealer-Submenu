@@ -143,6 +143,14 @@ namespace DealerSubmenuTest
             Check("50 cars: every car on exactly one page, by price", seen.SequenceEqual(Enumerable.Range(0, Cars).Select(Name)));
             Check("50 cars: no page needs scrolling", fits);
             Check("More goes from the last page to the first", Shown()[0] == Name(0));
+            yield return Click("Back");
+            Check("Back on the first page shows the normal list, also after going around", IsMain);
+            yield return Click("Modded"); for (int page = 1; page < 13; page++) yield return Click("More");
+            bool back = Shown().Contains("More (13/13)");
+            for (int page = 12; page > 0; page--) { yield return Click("Back"); back &= Shown().Contains($"More ({page}/13)") && Shown()[0] == Name((page - 1) * 4); }
+            Check("Back goes from page 13 to page 1, one page at a time", back);
+            yield return Click("Back");
+            Check("one more Back shows the normal list", IsMain);
 
             yield return OpenList();
             Check("closed in the submenu, opens on the normal list", IsMain);

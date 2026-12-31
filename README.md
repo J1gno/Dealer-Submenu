@@ -21,7 +21,8 @@ With 50 modded cars and a broken one (47 of them made up for the demo):
 
 - **Works with car mods as they are.** Every car a mod adds to Jeremy's list moves into the menu by itself.
 - **The game's own cars stay together** on the normal list.
-- **No scrolling in the menu.** From six modded cars on it has pages, and the number keys reach every row.
+- **No scrolling in the menu.** From six modded cars on it has pages, and the number keys reach every row. "More" and
+  "Back" go one page forward and back.
 - **A held number key cannot buy a car.** In the plain game, holding `1` answers every question up to "Yes". Now "Yes" waits
   until you let go.
 - **One broken car mod does not break the list.** A car that failed to load is left out and named in the log.

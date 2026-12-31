@@ -108,7 +108,7 @@ namespace DealerSubmenu
         {
             if (choiceLabel == Open) _page = 0;
             else if (choiceLabel == Next) _page++;
-            else if (choiceLabel == Back) _page = -1;
+            else if (choiceLabel == Back) _page--; // from the first page to the normal list
         }
 
         private static void AddLink(DialogueHandler_VehicleSalesman handler, string text, string label, int at)
