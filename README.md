@@ -2,7 +2,7 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 ![Game: Schedule I](https://img.shields.io/badge/Game-Schedule%20I%20(IL2CPP)-2fc4b2)
-![Loader: MelonLoader](https://img.shields.io/badge/Loader-MelonLoader%200.7+-79e2b6)
+![Loader: MelonLoader](https://img.shields.io/badge/Loader-MelonLoader%200.7.5+-79e2b6)
 
 Puts modded cars in their own **Modded vehicles** menu at Jeremy's dealership in Schedule I.
 
@@ -31,7 +31,7 @@ With 50 modded cars and a broken one (47 of them made up for the demo):
 
 ## Install
 
-1. Install [MelonLoader](https://melonwiki.xyz/) for Schedule I.
+1. Install [MelonLoader](https://melonwiki.xyz/) 0.7.5 or newer for Schedule I.
 2. Download `DealerSubmenu.dll` from the [latest release](https://github.com/J1gno/Dealer-Submenu/releases/latest) and put it in the game's `Mods` folder.
 
 It is for the normal version of the game (IL2CPP); the alternate Mono branch is not supported. No other mods are needed. In co-op, each player who wants the menu installs it.
