@@ -13,5 +13,7 @@ namespace DealerSubmenu
         public override void OnInitializeMelon() => Log = LoggerInstance;
 
         public override void OnSceneWasLoaded(int buildIndex, string sceneName) { if (sceneName == "Main") Submenu.RememberVanilla(); }
+
+        public override void OnUpdate() => KeyGuard.Update();
     }
 }

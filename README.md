@@ -16,6 +16,8 @@ expensive ones disappear from the list and cannot be bought. With this mod, any 
 - **Works with car mods as they are.** Every car a mod adds to Jeremy's list moves into the menu by itself.
 - **The game's own cars stay together** on the normal list.
 - **No scrolling in the menu.** From six modded cars on it has pages, and the number keys reach every row.
+- **A held number key cannot buy a car.** In the plain game, holding `1` answers every question up to "Yes". Now "Yes" waits
+  until you let go.
 - **One broken car mod does not break the list.** A car that failed to load is left out and named in the log.
 - **Nothing is saved.** Remove the mod at any time.
 - Without modded cars, Jeremy's list is exactly the game's own.

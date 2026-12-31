@@ -16,7 +16,8 @@ namespace DealerSubmenu
     [HarmonyPatch]
     internal static class Submenu
     {
-        private const string ListPage = "VEHICLE_CHOICE", ConfirmPage = "CONFIRM";
+        private const string ListPage = "VEHICLE_CHOICE";
+        internal const string ConfirmPage = "CONFIRM";
         private const string Open = "DEALERSUBMENU_OPEN", Next = "DEALERSUBMENU_NEXT", Back = "DEALERSUBMENU_BACK";
         private const int Rows = 6; // fits without scrolling, and the game's number keys stop at 6
 
@@ -62,12 +63,12 @@ namespace DealerSubmenu
         [HarmonyPatch(typeof(DialogueHandler_VehicleSalesman), "ModifyChoiceList"), HarmonyPostfix, HarmonyPriority(Priority.Last)]
         private static void BuildList(DialogueHandler_VehicleSalesman __instance, string dialogueLabel)
         {
-            if (dialogueLabel != ListPage)
+            try
             {
-                if (dialogueLabel != ConfirmPage) _page = -1;
-                return;
+                if (dialogueLabel == ListPage) ShowPage(__instance);
+                else if (dialogueLabel == ConfirmPage) KeyGuard.Watch(__instance);
+                else _page = -1;
             }
-            try { ShowPage(__instance); }
             catch (Exception e) { Core.Log.Error("Building the modded vehicles menu failed: " + e); }
         }
 
