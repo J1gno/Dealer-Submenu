@@ -13,6 +13,12 @@ expensive ones disappear from the list and cannot be bought. With this mod, any 
 |---|---|
 | ![Jeremy's list with "Modded vehicles (3)" at the top](assets/list.png) | ![The menu with three modded cars and Back](assets/submenu.png) |
 
+With 50 modded cars and a broken one (47 of them made up for the demo):
+
+| Jeremy's list | Page 5 of 13 |
+|---|---|
+| ![Jeremy's list with "Modded vehicles (50)" at the top](assets/many-list.png) | ![Four modded cars, More (5/13) and Back](assets/many-page-5.png) |
+
 - **Works with car mods as they are.** Every car a mod adds to Jeremy's list moves into the menu by itself.
 - **The game's own cars stay together** on the normal list.
 - **No scrolling in the menu.** From six modded cars on it has pages, and the number keys reach every row.
