@@ -1,0 +1,57 @@
+# Dealer Submenu
+
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+![Game: Schedule I](https://img.shields.io/badge/Game-Schedule%20I%20(IL2CPP%20%2B%20Mono)-2fc4b2)
+![Loader: MelonLoader](https://img.shields.io/badge/Loader-MelonLoader%200.7+-79e2b6)
+
+Puts modded cars in their own **Modded vehicles** menu at Jeremy's dealership in Schedule I.
+
+Jeremy's list has room for 10 choices. The game itself sells 7 cars, so with four or more modded cars the most
+expensive ones disappear from the list and cannot be bought. With this mod, any number of them fits.
+
+| Jeremy's list | Modded vehicles |
+|---|---|
+| ![Jeremy's list with "Modded vehicles (3)" at the top](assets/list.png) | ![The menu with three modded cars and Back](assets/submenu.png) |
+
+- **Works with car mods as they are.** Every car a mod adds to Jeremy's list moves into the menu by itself.
+- **The game's own cars stay together** on the normal list.
+- **No scrolling in the menu.** From six modded cars on it has pages, and the number keys reach every row.
+- **One broken car mod does not break the list.** A car that failed to load is left out and named in the log.
+- **Nothing is saved.** Remove the mod at any time.
+- Without modded cars, Jeremy's list is exactly the game's own.
+
+## Install
+
+1. Install [MelonLoader](https://melonwiki.xyz/) for Schedule I.
+2. Put `DealerSubmenu.dll` in the game's `Mods` folder. There is one for the normal game (IL2CPP) and one for the
+   alternate branch (Mono).
+
+No other mods are needed. In co-op, each player who wants the menu installs it.
+
+The menu's own text is English only.
+
+## For car mod authors
+
+Selling your car is one line:
+
+```csharp
+DealerSubmenu.DealerApi.AddVehicle("my_car");
+```
+
+See **[Docs for mod authors](docs/for-mod-authors.md)**. If your car is already on Jeremy's list, you do not have to change anything.
+
+## Build
+
+You need the .NET SDK and the game with MelonLoader, started once.
+
+```
+dotnet build -c Release -f net6.0 -p:Il2CppGameDir="C:/path/to/Schedule I"
+dotnet build -c Release -f netstandard2.1 -p:MonoGameDir="C:/path/to/Schedule I Mono"
+```
+
+`tests/InGame` is a test mod that plays through the list by itself in a copy of the game. The top of `InGame.cs` says how to run it.
+
+## License
+
+[GPL-3.0](LICENSE), with this additional permission under section 7: a mod that only uses the public API
+(`DealerSubmenu.DealerApi`) may be released under any license, open or closed source.
